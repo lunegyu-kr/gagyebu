@@ -388,7 +388,7 @@ $('recB').onclick=async()=>{if(busy)return;busy=true;const R=pend(),m=ym;$('recB
 // 백업: 기록과 설정을 파일 하나로 내보내고, 다른 기기나 다른 버전에서 불러온다.
 const BK='gagyebu-backup';
 function localCard(){let t='',b=false;if(self.GAGYEBU_LOCAL&&!mem){if(navigator.standalone===false)t='아직 앱으로 설치되지 않았어요. Safari 공유 버튼에서 "홈 화면에 추가"를 누르고, 새로 생긴 아이콘으로 열어서 적어 주세요. Safari에 적은 기록은 앱으로 옮겨지지 않아요.';
-    else if(B.length>=10){let l=0;try{l=+localStorage.getItem(BK)||0}catch{l=Date.now()}const d=Math.floor((Date.now()-l)/864e5);if(d>=30){t=l?'마지막 백업이 '+d+'일 전이에요. 폰을 잃어버리거나 앱을 지우면 기록도 사라지니 백업해 두세요.':'기록은 이 폰에만 있어요. 폰을 잃어버리거나 앱을 지우면 사라지니 백업해 두세요.';b=true}}}
+    else if(B.length>=10&&!self.GAGYEBU_SYNCED){let l=0;try{l=+localStorage.getItem(BK)||0}catch{l=Date.now()}const d=Math.floor((Date.now()-l)/864e5);if(d>=30){t=l?'마지막 백업이 '+d+'일 전이에요. 폰을 잃어버리거나 앱을 지우면 기록도 사라지니 백업해 두세요.':'기록은 이 폰에만 있어요. 폰을 잃어버리거나 앱을 지우면 사라지니 백업해 두세요.';b=true}}}
   $('lc').hidden=!t;$('lcT').textContent=t;$('lcB').hidden=!b}
 async function backup(){if(!setOK)return toast('아직 불러오는 중이에요. 잠시 뒤에 눌러 주세요.');
   try{const s=await retry(()=>col().get()),A=s.docs.map(d=>entry(d.id,d.data())).filter(Boolean).map(e=>{const{card:c,inst:i,...r}=e;return{...r,...(c?{card:c}:{}),...(i?{inst:i}:{})}});

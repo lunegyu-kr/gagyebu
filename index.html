@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e1d38">
@@ -190,6 +190,7 @@ section{animation:up .35s cubic-bezier(.2,.8,.2,1)}
         <button type="button" class="sec" data-s="rec">고정 항목 추가</button>
       </fieldset></div>
       <div class="card"><h2>자주 쓰는 기록</h2><p class="mut">기록할 때 "자주 쓰는 기록에 추가"를 켜면 여기에 모이고, 가계부 첫 화면에서 한 번 눌러 바로 적을 수 있어요.</p><div id="ql"></div></div>
+      <div class="card" id="sy" hidden></div>
       <div class="card"><h2>내 기록</h2><p class="mut" id="priv">기록은 이 기기 안에만 저장되고 어디로도 보내지 않아요. 앱을 지우거나 폰을 바꾸면 사라지니 가끔 백업해 두세요.</p><button class="sec" id="csv" hidden>전체 기록을 엑셀용 CSV로 저장</button><button class="sec" id="bku" hidden>백업 파일 저장</button><button class="sec" id="rst" hidden>백업 파일 불러오기</button><input type="file" id="bf" aria-label="백업 파일 고르기" hidden>
         <div id="rq" style="display:grid;gap:10px" hidden><p id="rqT"></p><div class="act"><button class="pri" id="rqY">불러오기</button><button class="sec" id="rqN">취소</button></div></div></div>
     </div>
@@ -268,7 +269,9 @@ dialog form{display:grid;gap:18px}
 </form></dialog>
 <div id="toast" role="status" hidden><span id="tT"></span><button id="tB" hidden>되돌리기</button></div>
 
+<script src="config.js"></script>
 <script src="local.js"></script>
 <script src="app.js"></script>
+<script src="sync.js"></script>
 </body>
 </html>

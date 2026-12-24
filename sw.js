@@ -1,6 +1,6 @@
 'use strict';
 // 인터넷이 없어도 열리게 앱 파일만 보관한다. 가계부 기록은 다루지 않는다.
-const CACHE = 'gagyebu-v5', FILES = ['./', 'index.html', 'app.js', 'local.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
+const CACHE = 'gagyebu-v6', FILES = ['./', 'index.html', 'app.js', 'local.js', 'sync.js', 'config.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('gagyebu-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
