@@ -2,10 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#06222e">
+<meta name="theme-color" content="#8f0a4a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,46 +16,51 @@
 <title>나만의 가계부</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
-@font-face{font-family:'Space Grotesk';font-weight:500;src:url(number.woff2) format('woff2');font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f5fa);--card:light-dark(#fff,#0d3341);--soft:light-dark(#466472,#9fc0cd);--line:light-dark(#bcdbe6,#1d4a5a);--deep:light-dark(#06222e,#03141c);--pink:#ff2e7e;--pinkt:light-dark(#c4004f,#ff7fae);--num:'Space Grotesk','Gothic A1',system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f8,#0f1013);--ink:light-dark(#17171c,#f3f3f6);--card:light-dark(#fff,#1b1c21);--soft:light-dark(#656570,#a6a6b2);--line:light-dark(#eeeef2,#2b2c34);--fill:light-dark(#f2f2f6,#282931);--pink:#e01a5e;--pinkt:light-dark(#cc1150,#ff82a9);--heat:light-dark(#ff6b9a,#d62765);--blue:light-dark(#1763cf,#7cb0ff);--sh:0 1px 2px light-dark(#1111220a,#0000),0 10px 28px light-dark(#1111220d,#0000)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{height:100%}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 'Gothic A1',system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;word-break:keep-all}
-h1,h2,p{margin:0}h2{font-size:19px;font-weight:700;line-height:1.3}
-button,input,select{font:inherit;color:inherit}
-button{min-height:44px;border:0;border-radius:12px;background:none;cursor:pointer;touch-action:manipulation}
-input,select{width:100%;min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
-:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.n{font-family:var(--num);font-weight:500;font-variant-numeric:tabular-nums}
-.pri{background:var(--pink);color:#06222e;font-weight:700;padding:0 18px}
-.sec{background:var(--card);border:1px solid var(--line);padding:0 14px}
-.card{background:var(--card);border-radius:20px;padding:18px}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;word-break:keep-all}
+h1,h2,p{margin:0}h2{font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:14px;background:none;cursor:pointer;touch-action:manipulation;transition:transform .12s,background-color .15s}
+button:active{transform:scale(.97)}
+input,select{width:100%;min-height:50px;padding:0 14px;border:0;border-radius:14px;background:var(--fill);font-size:16px}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:1}
+:focus-visible{outline:2.5px solid var(--pink);outline-offset:2px}
+.n{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pri{background:var(--pink);color:#fff;font-weight:700;padding:0 20px}
+.sec{background:var(--fill);font-weight:600;padding:0 16px}
+.card{background:var(--card);border-radius:24px;padding:20px;box-shadow:var(--sh)}
 .mut{color:var(--soft);font-size:14px}
+.ic{flex:none;width:44px;height:44px;border-radius:16px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,var(--card));font-weight:700}
+.ic svg{width:24px;height:24px}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [hidden]{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}@keyframes sheet{from{transform:translateY(60px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{background:var(--deep);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px))}
-.top>div{max-width:1040px;margin-inline:auto}
+.top{color:#fff;background:radial-gradient(circle at 92% 8%,#ffffff24 0 90px,#0000 91px),radial-gradient(circle at 76% 108%,#ffffff14 0 150px,#0000 151px),linear-gradient(150deg,#8f0a4a,#e01a5e 85%);padding:calc(10px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) 62px max(24px,env(safe-area-inset-left,0px))}
+.top>div{max-width:992px;margin-inline:auto}
 main{margin-inline:auto}
-.mon{display:flex;align-items:center;gap:4px;margin-left:-12px}
-.mon h1{font-size:19px;font-weight:700}
+.mon{display:flex;align-items:center;gap:2px;margin-left:-12px;min-height:48px}
+.mon h1{font-size:18px;font-weight:700}
 .mon button{width:44px;display:grid;place-items:center}
-.mon button[hidden]+h1{margin-left:12px}
-.mon #now{width:auto;margin-left:auto;padding:0 14px;font-size:14px;background:#ffffff1f}
-.big{font-size:clamp(38px,11vw,60px);line-height:1.1;letter-spacing:-.02em;margin:2px 0 6px;overflow-wrap:anywhere}
-.top .lab{color:#b9d9e5;font-size:15px}
-.bar{position:relative;height:14px;border-radius:7px;background:#ffffff26;margin:18px 0 30px}
-.bar i{display:block;height:100%;border-radius:7px;background:var(--pink)}
-.bar b{position:absolute;top:-4px;height:22px;width:2px;background:#fff}
-.bar span{position:absolute;top:21px;font-size:13px;color:#b9d9e5;transform:translateX(-50%);white-space:nowrap}
-.sum{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:14px}
-.sum div{font-size:14px;color:#b9d9e5}.sum b{display:block;font-size:18px;color:#fff}
-#setb{color:#fff;background:#ffffff1f;padding:0 16px;margin-top:10px}
+.mon button[hidden]+h1{margin-left:12px;font-size:24px}
+.mon #now{width:auto;margin-left:auto;padding:0 14px;font-size:14px;font-weight:600;background:#00000033}
+.big{font-size:clamp(38px,11.5vw,58px);font-weight:800;line-height:1.12;letter-spacing:-.035em;margin:2px 0 8px;overflow-wrap:anywhere}
+.top .lab{color:#fff;font-size:15px;font-weight:500}
+#hero{padding-top:8px}
+.bar{position:relative;height:10px;border-radius:5px;background:#00000038;margin:18px 0 26px}
+.bar i{display:block;height:100%;border-radius:5px;background:#fff}
+.bar b{position:absolute;top:-4px;height:18px;width:3px;border-radius:2px;background:#ffd84d}
+.bar span{position:absolute;top:17px;font-size:13px;font-weight:600;color:#fff;transform:translateX(-50%);white-space:nowrap}
+#setb{color:#fff;background:#00000033;font-weight:600;padding:0 18px;margin-top:14px}
+#find{font-size:clamp(25px,7vw,36px);line-height:1.3;font-weight:800;letter-spacing:-.03em;margin:10px 0 6px}
 </style>
 <header class="top"><div>
   <div class="mon">
@@ -64,43 +69,50 @@ main{margin-inline:auto}
     <button id="next" aria-label="다음 달"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
     <button id="now" hidden>이번 달로</button>
   </div>
-  <p class="lab" id="heroL">쓴 돈</p>
-  <p class="big n" id="heroN">0원</p>
-  <p class="lab" id="heroS"></p>
-  <button id="setb" hidden>한 달 예산 정하기</button>
-  <div class="bar" id="bar" hidden><i id="barI"></i><b id="barT"></b><span id="barL">오늘</span></div>
-  <div class="sum" id="sumB"><div>지출<b class="n" id="sOut">0</b></div><div>수입<b class="n" id="sIn">0</b></div><div>수입 − 지출<b class="n" id="sNet">0</b></div></div>
+  <div id="hero">
+    <p class="lab" id="heroL">쓴 돈</p>
+    <p class="big n" id="heroN">0원</p>
+    <p class="lab" id="heroS"></p>
+    <button id="setb" hidden>한 달 예산 정하기</button>
+    <div class="bar" id="bar" hidden><i id="barI"></i><b id="barT"></b><span id="barL">오늘</span></div>
+  </div>
+  <p id="find" hidden></p>
 </div></header>
 
 <style>
-main{max-width:1072px;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(110px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-#note{padding:12px 16px;border-radius:14px;background:var(--card);margin-bottom:14px;font-size:15px}
-.book{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+main{max-width:1040px;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(130px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));margin-top:-40px;position:relative}
+section{animation:up .35s cubic-bezier(.2,.8,.2,1)}
+#note{padding:14px 18px;border-radius:18px;background:var(--card);box-shadow:var(--sh);margin-bottom:14px;font-size:15px}
+.sum{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:6px 12px;margin-bottom:14px}
+.sum div{font-size:14px;color:var(--soft)}.sum b{display:block;font-size:clamp(15px,4.4vw,19px);color:var(--ink);white-space:nowrap}.sum #sIn{color:var(--blue)}
+.book{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-items:start}
 @media(min-width:860px){.book{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .wk,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-.wk{font-size:13px;color:var(--soft);margin-bottom:4px}
-.cal button{min-height:54px;padding:5px 0;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.3;font-size:14px;background:color-mix(in srgb,var(--pink) var(--h,0%),light-dark(#eef8fb,#134150))}
-.cal button small{font-size:13px;letter-spacing:-.04em;white-space:nowrap}
-.cal .inc{width:14px;height:3px;border-radius:2px;background:var(--ink);margin-top:2px}
-.cal .td{font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
-.cal [aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.wk{font-size:13px;font-weight:600;color:var(--soft);margin-bottom:6px}
+.cal button{min-height:54px;padding:6px 0;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.3;font-size:15px;font-weight:600;background:color-mix(in srgb,var(--heat) var(--h,0%),var(--card))}
+.cal button small{font-size:13px;font-weight:600;letter-spacing:-.05em;white-space:nowrap}
+.cal .inc{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.cal .td{min-width:24px;border-radius:12px;background:var(--pink);color:#fff}
+.cal [aria-pressed=true]{background:var(--ink);color:var(--card)}
 .lh{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
-.lh button{padding:0 12px;font-size:14px}
-.day{display:flex;justify-content:space-between;gap:12px;padding:14px 2px 4px;font-size:14px;color:var(--soft)}
-.row{display:flex;align-items:center;gap:12px;width:100%;padding:9px 2px;text-align:left;border-radius:0;border-bottom:1px solid var(--line)}
-.row span{flex:1}.row b{display:block;font-weight:500;overflow-wrap:anywhere}.row small{font-size:13px;color:var(--soft)}
-.row .n{flex:none;font-size:17px}.row .in{color:var(--pinkt)}
-.empty{padding:30px 6px 18px;text-align:center}.empty p{margin:6px 0 16px}
-#qs{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:3px 16px}#qs button{flex:none;white-space:nowrap}#qs .n{margin-left:8px;color:var(--soft)}
-#nb{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;text-align:left;margin-bottom:14px;padding:12px 18px;border-radius:20px}#nb .n{font-size:20px}
-#rec{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}#rec p{flex:1 1 200px}
+.lh button{padding:0 14px;font-size:14px;min-height:44px}
+.day{display:flex;justify-content:space-between;gap:12px;padding:18px 0 6px;font-size:14px;font-weight:600;color:var(--soft)}
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:9px 0;text-align:left;border-radius:16px}
+.row>span:not(.ic):not(.n){flex:1}.row b{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.row small{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
+.row .n{flex:none;font-size:17px}.row .in{color:var(--blue)}
+.empty{padding:34px 6px 20px;text-align:center}.empty p{margin:6px 0 18px}
+#qs{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 10px;padding:4px 16px;scrollbar-width:none}#qs::-webkit-scrollbar{display:none}
+#qs button{flex:none;display:flex;align-items:center;gap:8px;white-space:nowrap;background:var(--card);box-shadow:var(--sh);border-radius:22px;padding:0 16px 0 8px}#qs .ic{width:30px;height:30px;border-radius:11px}#qs .ic svg{width:18px;height:18px}#qs .n{color:var(--soft);font-weight:600}
+#nb{display:flex;width:100%;align-items:center;gap:14px;text-align:left;margin-bottom:14px;padding:14px 20px}#nbT{flex:1;font-weight:600;line-height:1.4}#nb .n{font-size:18px}
+#rec{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}#rec p{flex:1 1 200px;font-weight:600}
 </style>
 <main>
   <p id="note" role="status">가계부를 불러오는 중이에요.</p>
   <section id="p-book">
+    <div class="card sum" id="sumB"><div>지출<b class="n" id="sOut">0</b></div><div>수입<b class="n" id="sIn">0</b></div><div>수입 − 지출<b class="n" id="sNet">0</b></div></div>
     <div class="card" id="lc" style="display:grid;gap:10px;margin-bottom:14px" hidden><p id="lcT"></p><button class="pri" id="lcB">지금 백업하기</button></div>
     <div id="qs" role="group" aria-label="자주 쓰는 기록" hidden></div>
-    <button class="card" id="nb" hidden><span id="nbT"></span><b class="n" id="nbN"></b></button>
+    <button class="card" id="nb" hidden><span id="nbI"></span><span id="nbT"></span><b class="n" id="nbN"></b></button>
     <div class="card" id="rec" hidden><p id="recT"></p><button class="pri" id="recB">모두 넣기</button></div>
     <div class="book">
       <div class="card"><div class="wk"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div class="cal" id="cal"></div></div>
@@ -113,18 +125,19 @@ main{max-width:1072px;padding:18px max(16px,env(safe-area-inset-right,0px)) calc
   </section>
 
   <style>
-  .hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0}
-  .hb .tr{grid-column:1/-1;height:12px;border-radius:6px;background:var(--bg);overflow:hidden}.hb .tr i{display:block;height:100%;background:var(--ink);border-radius:6px}
-  .hb.ov .tr i{background:var(--pink)}.hb small{grid-column:1/-1;font-size:13px;color:var(--soft)}.hb.ov small{color:var(--pinkt)}
-  .sd summary{cursor:pointer;list-style:none;position:relative;padding-right:22px}.sd summary::-webkit-details-marker{display:none}.sd summary::after{content:'';position:absolute;right:3px;top:18px;width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}.sd[open] summary::after{transform:rotate(225deg);top:22px}
-  .sr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:7px 22px 7px 14px;font-size:15px}.sr:last-child{padding-bottom:14px}
-  .mo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:210px;margin-top:14px}
-  .mo div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px;gap:4px;white-space:nowrap}
-  .mo i{width:100%;max-width:54px;background:var(--ink);border-radius:8px 8px 0 0;min-height:2px;flex:none}.mo .cu i{background:var(--pink)}
-  #find{font-size:clamp(24px,6.5vw,34px);line-height:1.25;font-weight:700;margin:6px 2px 18px}
-  </style>
+  .hb{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:10px 0;font-weight:600}
+  .hb>.ic{grid-row:1/4}.hb .n{font-size:17px}
+  .hb .tr{grid-column:2/-1;height:8px;border-radius:4px;background:var(--fill);overflow:hidden;margin:5px 0 4px}.hb .tr i{display:block;height:100%;background:var(--c,var(--pink));border-radius:4px}
+  .hb.ov .tr i{background:var(--pink)}.hb small{grid-column:2/-1;font-size:14px;font-weight:400;color:var(--soft)}.hb.ov small{color:var(--pinkt);font-weight:600}.hb .act{grid-column:2/-1;padding-top:8px}
+  .sd summary{cursor:pointer;list-style:none;position:relative;padding-right:24px;border-radius:16px}.sd summary::-webkit-details-marker{display:none}.sd summary::after{content:'';position:absolute;right:4px;top:17px;width:8px;height:8px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg)}.sd[open] summary::after{transform:rotate(225deg);top:21px}
+  .sb{margin:2px 0 10px 58px;padding:6px 16px;border-radius:16px;background:var(--fill)}
+  .sr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:7px 0;font-size:15px}.sr .n{font-weight:600}
+  .do{position:relative;width:min(230px,70%);margin:14px auto 18px}.do svg{display:block;width:100%;transform:rotate(-90deg);stroke-linecap:butt}.do div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:14px;color:var(--soft)}.do b{display:block;font-size:20px;color:var(--ink)}
+  .mo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:214px;margin-top:14px}
+  .mo div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px;gap:6px;white-space:nowrap;color:var(--soft)}
+  .mo i{width:100%;max-width:38px;background:light-dark(#dcdce4,#3b3c47);border-radius:10px;min-height:6px;flex:none}.mo .cu{color:var(--pinkt);font-weight:700}.mo .cu i{background:linear-gradient(#ff5c8f,var(--pink))}
+</style>
   <section id="p-stat" hidden>
-    <p id="find"></p>
     <div class="book">
       <div class="card"><h2>어디에 썼나</h2><div id="cats"></div></div>
       <div style="display:grid;gap:16px"><div class="card"><h2>무엇으로 냈나</h2><div id="pays"></div></div><div class="card"><h2>최근 6개월 지출</h2><div class="mo" id="mo"></div></div></div>
@@ -132,14 +145,15 @@ main{max-width:1072px;padding:18px max(16px,env(safe-area-inset-right,0px)) calc
   </section>
 
   <style>
-  #p-set .card{display:grid;gap:12px}
-  .cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,140px) 44px;gap:8px;align-items:center}
-  .cr input{text-align:right}.cb{text-align:left;padding:4px 0;border-radius:6px}.cb b{display:block;font-weight:500}.cb small{display:block;font-size:13px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.x{font-size:14px;color:var(--soft)}
+  #p-set .card{display:grid;gap:14px}
+  .cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,124px) 40px;gap:8px;align-items:center}
+  .cr input{text-align:right}.cb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;text-align:left;padding:2px 0;border-radius:14px}.cb .ic{grid-row:1/3;width:40px;height:40px;border-radius:14px}.cb b{font-weight:600;line-height:1.35}.cb small{font-size:13px;line-height:1.35;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.x{font-size:14px;color:var(--soft)}
+  @media(max-width:370px){.cb .ic{display:none}}
   .ad{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-  .rr{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:8px;align-items:center}
-  label{display:grid;gap:4px;font-size:14px;color:var(--soft)}label input,label select{color:var(--ink)}
-  fieldset{border:0;margin:0;padding:0;display:grid;gap:12px}
-  </style>
+  .rr{display:grid;grid-template-columns:auto minmax(0,1fr) auto 40px;gap:12px;align-items:center;padding:6px 0;font-weight:600}.rr .mut{font-weight:400}
+  label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--soft)}label input,label select{color:var(--ink);font-weight:500}label small{font-weight:400}
+  fieldset{border:0;margin:0;padding:0;display:grid;gap:14px}
+</style>
   <section id="p-asset" hidden><div class="book">
     <div style="display:grid;gap:16px">
       <div class="card"><div class="lh"><h2>다가오는 카드값</h2></div><div id="bl"></div>
@@ -175,41 +189,46 @@ main{max-width:1072px;padding:18px max(16px,env(safe-area-inset-right,0px)) calc
 </main>
 
 <style>
-nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px))}
-nav div{max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;align-items:center}
-nav button{min-height:52px;padding:0 2px;color:var(--soft);font-size:15px}nav [aria-current=page]{color:var(--ink);font-weight:700;background:var(--bg)}
-nav .pri{color:#06222e;padding:0}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -6px 24px light-dark(#11112214,#0006);padding:6px 10px calc(4px + env(safe-area-inset-bottom,0px))}
+nav div{max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:center}
+nav button{width:100%;min-height:54px;padding:4px 0;display:grid;justify-items:center;align-content:center;gap:2px;color:var(--soft);font-size:13px;font-weight:600;line-height:1.2}nav svg{width:25px;height:25px}
+nav [aria-current=page]{color:var(--pinkt)}
+nav #add{width:58px;height:58px;margin-top:-26px;border-radius:22px;color:#fff;background:linear-gradient(145deg,#f0407c,#c9104f);box-shadow:0 8px 20px #c9104f59}nav #add svg{width:28px;height:28px;stroke-width:2.6}
 </style>
-<nav aria-label="메뉴"><div><button data-t="book">가계부</button><button data-t="stat">통계</button><button data-t="asset">자산</button><button data-t="set">설정</button><button class="pri" id="add">+ 기록</button></div></nav>
+<nav aria-label="메뉴"><div><button data-t="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10.5h14M9 3.5V8M15 3.5V8"/></svg>가계부</button><button data-t="stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg>통계</button><button id="add" aria-label="기록하기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button data-t="asset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 8l11-4v4M16 14h.01"/></svg>자산</button><button data-t="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h8M17.5 8H20M4 16h2.5M12 16h8M14.8 5.4a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2zM9.2 13.4a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2z"/></svg>설정</button></div></nav>
 
 <style>
-dialog{width:min(520px,100%);max-width:100%;max-height:94dvh;margin:auto auto 0;border:0;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));background:var(--card);color:var(--ink);overflow:auto}
-@media(min-width:700px){dialog{margin:auto;border-radius:24px}}
-dialog::backdrop{background:#03141cb3}
-dialog form{display:grid;gap:14px}
-.seg,.ch,.qk{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{flex:1}.seg button,.ch button,.qk button{border:1px solid var(--line);padding:0 14px}.qk button{flex:1;padding:0 4px;font-size:15px}
-.seg [aria-pressed=true],.ch [aria-pressed=true]{background:light-dark(#06222e,#dff1f7);color:light-dark(#fff,#06222e);border-color:transparent;font-weight:700}
+dialog{width:min(520px,100%);max-width:100%;max-height:94dvh;margin:auto auto 0;border:0;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));background:var(--card);color:var(--ink);overflow:auto;animation:sheet .3s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:700px){dialog{margin:auto;border-radius:28px}}
+dialog::backdrop{background:#0a0a0f99}
+dialog form{display:grid;gap:18px}
+.seg,.ch,.qk{display:flex;flex-wrap:wrap;gap:8px}
+.seg{background:var(--fill);border-radius:16px;padding:4px;gap:4px}.seg button{flex:1;border-radius:12px;font-weight:600;color:var(--soft)}.seg [aria-pressed=true]{background:light-dark(#fff,#3d3e49);color:var(--ink);box-shadow:0 2px 8px #0000001f}
+.qk button{flex:1;padding:0 2px;font-size:15px;font-weight:600;background:var(--fill)}
+#ch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 2px}
+#ch button{display:grid;justify-items:center;align-content:start;gap:5px;padding:6px 0;font-size:13px;font-weight:600;line-height:1.25;letter-spacing:-.04em;color:var(--soft);border-radius:18px}
+#ch .ic{width:50px;height:50px;border-radius:18px;transition:background-color .15s}#ch .ic svg{width:26px;height:26px}
+#ch [aria-pressed=true]{color:var(--ink);font-weight:700}#ch [aria-pressed=true] .ic{background:var(--c);color:light-dark(#fff,#111)}
+#sb button{padding:0 16px;border-radius:22px;background:var(--fill);font-size:15px;font-weight:600}#sb [aria-pressed=true]{background:var(--ink);color:var(--card)}
 #da{appearance:none;-webkit-appearance:none}
-#am{font-size:34px;min-height:64px;text-align:right}
+#am{font-size:clamp(34px,10vw,44px);font-weight:800;min-height:64px;padding:0;text-align:right;background:none;border-radius:0;border-bottom:2px solid var(--line);outline:0;caret-color:var(--pink)}#am:focus{border-color:var(--pink)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.act{display:flex;flex-wrap:wrap;gap:8px}.act .pri{flex:1 1 130px;min-height:52px}.act .sec{min-height:52px}
-#err,#e2{color:var(--pinkt);font-size:15px}
-.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;color:var(--ink)}.ck input{width:22px;min-height:22px;height:22px;accent-color:var(--pink);flex:none}
-#d2F{display:grid;gap:14px}#d2F small{font-size:14px}
-#d3 textarea{width:100%;min-height:150px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
-#d3 details{font-size:15px}#d3 summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px}#d3 li{margin-bottom:8px}#d3 ol{padding-left:22px;margin:4px 0}
-.pc{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.act{display:flex;flex-wrap:wrap;gap:8px}.act .pri{flex:1 1 130px;min-height:56px;border-radius:18px;font-size:17px}.act .sec{min-height:56px;border-radius:18px}.hb .act .sec{min-height:44px;border-radius:14px}
+#err,#e2,#e3{color:var(--pinkt);font-size:15px;font-weight:600}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;color:var(--ink)}.ck input{width:24px;min-height:24px;height:24px;accent-color:var(--pink);flex:none}
+#d2F{display:grid;gap:18px}#d2F small{font-size:14px}
+#d3 textarea{width:100%;min-height:150px;padding:14px;border:0;border-radius:16px;background:var(--fill);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+#d3 details{font-size:15px}#d3 summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:4px}#d3 li{margin-bottom:8px}#d3 ol{padding-left:22px;margin:4px 0}
+.pc{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:6px 8px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .pc input[type=checkbox]{width:24px;min-height:24px;height:24px;accent-color:var(--pink);margin:auto}.pc>div,.pc>small{grid-column:2/-1}.pc small{font-size:14px;color:var(--soft)}.pc .wa{color:var(--pinkt)}.pc.no>*:not(:first-child){opacity:.6}
 .bad{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;padding:8px 0;border-bottom:1px solid var(--line)}
-#e3{color:var(--pinkt);font-size:15px}
-#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px);background:light-dark(#06222e,#dff1f7);color:light-dark(#fff,#06222e);padding:6px 16px;min-height:48px;border-radius:14px}
-#toast button{font-weight:700;text-decoration:underline;padding:0 8px;flex:none}
+#toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px);background:light-dark(#26262e,#f3f3f6);color:light-dark(#fff,#17171c);font-weight:600;padding:8px 20px;min-height:52px;border-radius:18px;box-shadow:0 8px 24px #0003}
+#toast button{font-weight:700;color:light-dark(#ff9dbb,#cc1150);padding:0 8px;flex:none}
 </style>
 <dialog id="dlg" aria-labelledby="dT"><form id="f" novalidate>
   <div class="lh"><h2 id="dT">새 기록</h2><button type="button" class="sec" id="close">닫기</button></div>
   <div class="seg" id="ty"><button type="button" data-v="out">지출</button><button type="button" data-v="in">수입</button></div>
-  <label>금액(원)<input id="am" class="n" inputmode="numeric" placeholder="0" autocomplete="off"></label>
+  <label>얼마인가요? (원)<input id="am" class="n" inputmode="numeric" placeholder="0" autocomplete="off"></label>
   <div class="qk" id="qk"><button type="button" data-a="1000">+1천</button><button type="button" data-a="5000">+5천</button><button type="button" data-a="10000">+1만</button><button type="button" data-a="50000">+5만</button><button type="button" data-a="0">지우기</button></div>
   <div class="ch" id="ch" role="group" aria-label="카테고리"></div>
   <div id="sbx" hidden><p class="mut" style="margin-bottom:6px">세부 항목 (안 골라도 돼요)</p><div class="ch" id="sb" role="group" aria-label="세부 항목"></div></div>
