@@ -83,8 +83,8 @@ main{margin-inline:auto}
 main{max-width:1040px;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(130px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));margin-top:-40px;position:relative}
 section{animation:up .35s cubic-bezier(.2,.8,.2,1)}
 #note{padding:14px 18px;border-radius:18px;background:var(--card);box-shadow:var(--sh);margin-bottom:14px;font-size:15px}
-.sum{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:6px 12px;margin-bottom:14px}
-.sum div{font-size:14px;color:var(--soft)}.sum b{display:block;font-size:clamp(15px,4.4vw,19px);color:var(--ink);white-space:nowrap}.sum #sIn{color:var(--blue)}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}@media(min-width:700px){.sum{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sum div{font-size:14px;color:var(--soft)}.sum b{display:block;font-size:19px;color:var(--ink);white-space:nowrap}.sum #sIn{color:var(--blue)}
 .book{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-items:start}
 @media(min-width:860px){.book{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .wk,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
@@ -109,13 +109,13 @@ section{animation:up .35s cubic-bezier(.2,.8,.2,1)}
 <main>
   <p id="note" role="status">가계부를 불러오는 중이에요.</p>
   <section id="p-book">
-    <div class="card sum" id="sumB"><div>지출<b class="n" id="sOut">0</b></div><div>수입<b class="n" id="sIn">0</b></div><div>수입 − 지출<b class="n" id="sNet">0</b></div></div>
+    <div class="card sum" id="sumB"><div>지출<b class="n" id="sOut">0</b></div><div>수입<b class="n" id="sIn">0</b></div><div>저축<b class="n" id="sSav">0</b></div><div>남은 돈<b class="n" id="sNet">0</b></div></div>
     <div class="card" id="lc" style="display:grid;gap:10px;margin-bottom:14px" hidden><p id="lcT"></p><button class="pri" id="lcB">지금 백업하기</button></div>
     <div id="qs" role="group" aria-label="자주 쓰는 기록" hidden></div>
     <button class="card" id="nb" hidden><span id="nbI"></span><span id="nbT"></span><b class="n" id="nbN"></b></button>
     <div class="card" id="rec" hidden><p id="recT"></p><button class="pri" id="recB">모두 넣기</button></div>
     <div class="book">
-      <div class="card"><div class="wk"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div class="cal" id="cal"></div></div>
+      <div class="card"><div class="wk"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div class="cal" id="cal"></div><p class="mut" id="nz" style="margin-top:12px;text-align:center;font-weight:600" hidden></p></div>
       <div class="card">
         <input id="q" type="search" placeholder="메모·카테고리 검색 (최근 6개월)" aria-label="내역 검색" autocomplete="off">
         <div class="lh"><h2 id="lt">전체 내역</h2><button id="all" class="sec" hidden>한 달 전체 보기</button></div>
@@ -133,12 +133,20 @@ section{animation:up .35s cubic-bezier(.2,.8,.2,1)}
   .sb{margin:2px 0 10px 58px;padding:6px 16px;border-radius:16px;background:var(--fill)}
   .sr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:7px 0;font-size:15px}.sr .n{font-weight:600}
   .do{position:relative;width:min(230px,70%);margin:14px auto 18px}.do svg{display:block;width:100%;transform:rotate(-90deg);stroke-linecap:butt}.do div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:14px;color:var(--soft)}.do b{display:block;font-size:20px;color:var(--ink)}
+  #yr{background:var(--card);box-shadow:var(--sh);margin-bottom:14px}#yr [aria-pressed=true]{background:var(--pink);color:#fff;box-shadow:none}
+  .lg{display:flex;align-items:center;gap:6px;margin-top:6px}.lg i{width:12px;height:12px;border-radius:4px;background:light-dark(#2b4c86,#7fa3e0)}.lg .sv,.y .sv{background:light-dark(#6fb3a4,#4f9d8c)!important}.lg .sv{margin-left:10px}
+  .yr{display:grid;grid-template-columns:3.2em repeat(4,minmax(0,1fr));gap:4px;width:100%;padding:0;align-items:center;text-align:right;font-size:15px;font-weight:600;border-radius:12px}.yr span:first-child{text-align:left}.yr.hd{font-size:13px;color:var(--soft);padding:14px 0 6px}.yr .neg{color:var(--bad)}
   .mo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;height:214px;margin-top:14px}
   .mo div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px;gap:6px;white-space:nowrap;color:var(--soft)}
-  .mo i{width:100%;max-width:38px;background:light-dark(#d9dee7,#364053);border-radius:10px;min-height:6px;flex:none}.mo .cu{color:var(--pinkt);font-weight:700}.mo .cu i{background:linear-gradient(light-dark(#5a80c0,#8fb0e6),light-dark(#2b4c86,#5f87c9))}
+  .mo i{width:100%;max-width:38px;background:light-dark(#d9dee7,#364053);border-radius:10px;min-height:6px;flex:none}.mo .cu{color:var(--pinkt);font-weight:700}.mo.y{grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:170px}.mo.y div{gap:2px}.mo.y i{background:light-dark(#2b4c86,#7fa3e0);border-radius:5px;min-height:0}.mo.y span{margin-top:4px}.mo .cu i{background:linear-gradient(light-dark(#5a80c0,#8fb0e6),light-dark(#2b4c86,#5f87c9))}
 </style>
   <section id="p-stat" hidden>
-    <div class="book">
+    <div class="seg" id="yr" role="group" aria-label="기간"><button data-y="0">월별</button><button data-y="1">연간</button></div>
+    <div class="book" id="yY" hidden>
+      <div style="display:grid;gap:14px"><div class="card sum" id="yF" style="margin:0"></div><div class="card"><h2>달마다 쓰고 모은 돈</h2><p class="mut lg"><i></i>지출<i class="sv"></i>저축</p><div class="mo y" id="yB"></div><div id="yT"></div></div><div class="card"><h2>저축</h2><div id="yS"></div></div></div>
+      <div style="display:grid;gap:14px"><div class="card"><h2>한 해 동안 어디에 썼나</h2><div id="yC"></div></div><div class="card"><h2>수입</h2><div id="yI"></div></div></div>
+    </div>
+    <div class="book" id="yM">
       <div class="card"><h2>어디에 썼나</h2><div id="cats"></div></div>
       <div style="display:grid;gap:16px"><div class="card"><h2>무엇으로 냈나</h2><div id="pays"></div></div><div class="card"><h2>최근 6개월 지출</h2><div class="mo" id="mo"></div></div></div>
     </div>
@@ -176,10 +184,10 @@ section{animation:up .35s cubic-bezier(.2,.8,.2,1)}
     </fieldset></div>
     <div style="display:grid;gap:16px">
       <div class="card"><fieldset id="fs2">
-        <h2>매달 고정 수입·지출</h2>
-        <p class="mut">월급, 월세, 통신비, 구독료를 적어 두면 매달 버튼 한 번으로 넣을 수 있어요.</p>
+        <h2>매달 고정 수입·지출·저축</h2>
+        <p class="mut">월급, 월세, 구독료, 적금을 적어 두면 매달 버튼 한 번으로 넣을 수 있어요.</p>
         <div id="rl"></div>
-        <button type="button" class="sec" data-s="rec">고정 수입·지출 추가</button>
+        <button type="button" class="sec" data-s="rec">고정 항목 추가</button>
       </fieldset></div>
       <div class="card"><h2>자주 쓰는 기록</h2><p class="mut">기록할 때 "자주 쓰는 기록에 추가"를 켜면 여기에 모이고, 가계부 첫 화면에서 한 번 눌러 바로 적을 수 있어요.</p><div id="ql"></div></div>
       <div class="card"><h2>내 기록</h2><p class="mut" id="priv">기록은 이 기기 안에만 저장되고 어디로도 보내지 않아요. 앱을 지우거나 폰을 바꾸면 사라지니 가끔 백업해 두세요.</p><button class="sec" id="csv" hidden>전체 기록을 엑셀용 CSV로 저장</button><button class="sec" id="bku" hidden>백업 파일 저장</button><button class="sec" id="rst" hidden>백업 파일 불러오기</button><input type="file" id="bf" aria-label="백업 파일 고르기" hidden>
@@ -227,7 +235,7 @@ dialog form{display:grid;gap:18px}
 </style>
 <dialog id="dlg" aria-labelledby="dT"><form id="f" novalidate>
   <div class="lh"><h2 id="dT">새 기록</h2><button type="button" class="sec" id="close">닫기</button></div>
-  <div class="seg" id="ty"><button type="button" data-v="out">지출</button><button type="button" data-v="in">수입</button></div>
+  <div class="seg" id="ty"><button type="button" data-v="out">지출</button><button type="button" data-v="in">수입</button><button type="button" data-v="save">저축</button></div>
   <label>얼마인가요? (원)<input id="am" class="n" inputmode="numeric" placeholder="0" autocomplete="off"></label>
   <div class="qk" id="qk"><button type="button" data-a="1000">+1천</button><button type="button" data-a="5000">+5천</button><button type="button" data-a="10000">+1만</button><button type="button" data-a="50000">+5만</button><button type="button" data-a="0">지우기</button></div>
   <div class="ch" id="ch" role="group" aria-label="카테고리"></div>
